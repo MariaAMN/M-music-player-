@@ -41,8 +41,15 @@ LocalStorage: Guarda preferencias del usuario (último volumen, token de sesión
 ## 6. Hallazgos
 
 | # | Hallazgo | Captura |
-| --- | --- | --- |
-| 1 | | |
+1 | Estructura Semántica y Componentes | ![Estructura](./img      Captura%20de%20Estructura%20y%20componentes.png) 
+ 2 | Variables CSS y Sistema de Diseño | ![Variables CSS](./img/Captura%20de%20Variables%20CSS%20y%20Sistema%20de%20diseño.png)
+ 3 | Pila Tipográfica y Herencia | ![Tipografía](./img/Captura%20de%20Pila%20Tipográfica%20y%20Herencia.png) 
+ 4 | Reset CSS y Control Global | ![Reset CSS](./img/Captura%20de%20Reset%20CSS%20Global.png) 5 | Endpoints de API y Carga de Datos | ![Red](./img/Captura%20de%20Endpoints%20de%20API.png) 
+ 6 | Modularización de Scripts JS | ![Scripts](./img/Captura%20de%20Modularización%20de%20Scripts.png) 
+ 7 | Almacenamiento Local y Persistencia | ![LocalStorage](./img/Captura%20de%20Almacenamiento%20Local.png) 
+ 8 | Cookies de Sesión y Atributos | ![Cookies](./img/Captura%20de%20Cookies%20de%20Sesión.png) 
+ 9 | Auditoría de Rendimiento y Accesibilidad | ![Lighthouse](./img/Captura%20Auditoría%20de%20Rendimiento.png) 
+10 | Layout Principal del Sitio de Referencia | ![Layout](./img/Captura%20de%20pantalla%20Layout%20Principal.png) |
 
 ## 7. Tres mejoras que hice en mi versión (H1.3)
 
