@@ -1,0 +1,39 @@
+.app-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "sidebar main" "player player";
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: var(--bg-dark-main);
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: var(--bg-dark-sidebar);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-right: 1px solid var(--border-color);
+}
+
+.main-content {
+    grid-area: main;
+    background-color: var(--bg-dark-main);
+    padding: 28px 36px;
+    overflow-y: auto;
+    color: var(--text-main);
+}
+
+.player-bar {
+    grid-area: player;
+    background-color: var(--bg-dark-surface);
+    border-top: 1px solid var(--border-color);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}

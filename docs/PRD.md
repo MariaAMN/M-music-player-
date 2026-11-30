@@ -101,3 +101,32 @@ Implementación de estructuras de datos propias en `src/shared/structures/` para
 ## 10. Riesgos y preguntas abiertas
 
 Optimización del almacenamiento de archivos de audio de gran tamaño.
+
+MoODELO DE DATOS INICIAL:
+ 1.Entidad:`Album` (Álbumes)
+ `id` (INT, PK, Autoincremental): Identificador único del álbum. 
+ -`titulo` (VARCHAR 100, NOT NULL): Nombre del álbum (ej.Neón Vibes). 
+ -`artista` (VARCHAR 100, NOT NULL): Nombre del artista o estudio (ej.M-Music Studio).
+- `anio` (INT): Año de lanzamiento (ej.2026). 
+- `portada_url` (TEXT): Ruta o URL de la imagen de portada.
+ -`total_pistas` (INT): Número de canciones del álbum.
+ 
+ 2. Entidad: `Track` (Canciones / Pistas)
+ - `id` (INT, PK, Autoincremental): Identificador único de la canción.
+ - `album_id` (INT, FK -&gt; Album.id): Álbum al que pertenece la pista.
+ - `numero_pista` (INT): Posición dentro del álbum.
+ -`titulo` (VARCHAR 150, NOT NULL): Nombre del tema (ej. Sintetizadores en la Noche). 
+ -`artista` (VARCHAR 100): Artista principal o colaborador. 
+ -`duracion` (VARCHAR 10): Tiempo del audio (ej.3:45). 
+ -`audio_url` (TEXT): Ruta del archivo de audio para reproducción.
+
+3. Entidad:`Playlist` (Listas de Reproducción) 
+- `id` (INT, PK, Autoincremental): Identificador de la lista. 
+- `nombre` (VARCHAR 100, NOT NULL): Nombre de la lista (ej. Mis Favoritos de Neón). 
+-`descripcion` (TEXT): Breve descripción opcional. 
+-`fecha_creacion` (DATETIME): Fecha en que se creó la lista. 
+
+4. Entidad: `UserFavorite` (Canciones Guardadas) 
+- `id` (INT, PK, Autoincremental): Identificador del registro. 
+- `track_id` (INT, FK -&gt; Track.id): Canción marcada como favorita. 
+-`fecha_agregado` (DATETIME): Fecha de guardado en la biblioteca.

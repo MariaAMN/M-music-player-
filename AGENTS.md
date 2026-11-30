@@ -9,7 +9,7 @@ está organizado el proyecto y qué reglas sigue.
 - Proyecto académico de **Lenguaje de Programación** (5.º semestre, Ingeniería de Sistemas).
 - La persona que programa es **estudiante**: está aprendiendo. Tu rol es enseñar y revisar, no
   resolverle la materia.
-- Producto: ``` M-music-player es un reproductor de música interactivo web desarrollado con TypeScript, React y Node.js. Permite explorar canciones, gestionar listas de reproducción y controlar la reproducción de audio.```
+- Producto: M-music-player es un reproductor de música interactivo web desarrollado con TypeScript, React y Node.js. Permite explorar canciones, gestionar listas de reproducción y controlar la reproducción de audio.
 
 
 ## Reglas obligatorias
