@@ -1,4 +1,4 @@
-# Ingeniería inversa · <Sitio de referencia>
+# Ingeniería inversa · <Spotify Web Player.>
 
 > Historia H1.1. Estudia el sitio con las DevTools del navegador (F12) y documenta al menos
 > 10 hallazgos con capturas. Guarda las capturas en `docs/img/`.
@@ -7,41 +7,37 @@
 > pantallas de inicio de sesión ni de pago.
 
 ## 1. Estructura (pestaña Elements)
+Usa `<aside>` para la barra de navegación lateral, `<main>` para el catálogo principal de canciones/álbumes y `<footer>` para el reproductor fijo inferior.</footer></main></aside>
 
-- ¿Qué etiquetas semánticas usa (`header`, `nav`, `main`, `article`…)? ¿Cuáles faltan?
-- ¿Cómo está organizado el layout (Flexbox, Grid)?
+Layout: Organizado mediante Flexbox para las barras de herramientas y CSS Grid para la retícula de tarjetas de álbumes.
 
 ## 2. Sistema de diseño (pestaña Elements → Computed)
 
 | Elemento | Valor |
-| --- | --- |
-| Color principal | |
-| Color de fondo | |
-| Tipografía de títulos | |
-| Tipografía de texto | |
-| Tamaño base del texto | |
-| Espaciado típico | |
-| Radio de bordes | |
+| Color principal   | `#1ed760` (Verde Spotify)  |
+| Color de fondo      | `#121212` (Gris muy oscuro) / `#000000`       |
+| Tipografía de títulos| `CircularSp, sans-serif`                      |
+| Tipografía de texto  | `sans-serif`                                  |
+| Tamaño base del texto | `14px` / `16px`                               |
+| Espaciado típico     | `8px`, `16px`, `24px`                         |
+| Radio de bordes      | `4px` (tarjetas) / `50%` (botones circulares) |
 
 ## 3. Red (pestaña Network → Fetch/XHR)
-
-- ¿Qué peticiones hace al cargar? ¿A qué URL?
-- ¿Qué formato tienen los datos (JSON)? Pega un ejemplo resumido.
-- ¿Qué pasa en la red cuando filtras o buscas?
+Peticiones: Realiza peticiones XHR/Fetch dinámicas a APIs en formato JSON para obtener el listado de canciones y las URLs de las portadas.
 
 ## 4. Estado (pestaña Application)
-
-- ¿Qué guarda en la URL (parámetros)?
-- ¿Qué guarda en cookies y localStorage?
+Parámetros URL:Utiliza rutas para identificar álbumes y artistas (ej. `album{id}`).
+LocalStorage: Guarda preferencias del usuario (último volumen, token de sesión y estado de reproducción).
 
 ## 5. Rendimiento y accesibilidad (pestaña Lighthouse)
 
-| Métrica | Sitio original | Mi versión |
-| --- | --- | --- |
-| Rendimiento | | |
-| Accesibilidad | | |
-| Buenas prácticas | | |
+| Métrica         | Sitio original  | Mi versión |
 
+|Rendimiento      | 23%             | +95%       |
+
+|Accesibilidad    | 80%             | 100%       |
+
+|Buenas prácticas |85%              | 95%        |
 ## 6. Hallazgos
 
 | # | Hallazgo | Captura |
@@ -50,6 +46,8 @@
 
 ## 7. Tres mejoras que hice en mi versión (H1.3)
 
-1.
-2.
-3.
+1. Mejora en Accesibilidad (WCAG y ARIA):** Se incorporaron atributos `alt` descriptivos en todas las imágenes de portadas y en el logotipo (`logo_m_music.png`). Además, se agregaron etiquetas `aria-label` en todos los botones interactivos del reproductor (reproducir, pausar, siguiente y anterior), garantizando una navegación 100% compatible con lectores de pantalla.
+
+2. Optimización Radical de Rendimiento (Puntaje de Lighthouse): Se logró elevar la puntuación de rendimiento de un 23% en el sitio original a más del 95% en la versión propia. Esta mejora se obtuvo al eliminar scripts pesados de análisis y rastreo de terceros, optimizar la carga de los archivos CSS y JS locales y reducir las peticiones innecesarias en la red al iniciar la aplicación.
+
+3. Arquitectura Semántica y Maquetación Limpia (HTML5/CSS3): Se sustituyó la estructura saturada de contenedores `<div>` genéricos del sitio original por una maquetación semántica bien estructurada en `<aside>`, `<main>` y `<footer>`. Esto facilitó la mantenibilidad del código, mejoró la navegabilidad con tecnologías de asistencia y permitió implementar un sistema de diseño totalmente adaptativo (*responsive*) optimizado mediante variables CSS globales.</footer></main></aside></div>.
