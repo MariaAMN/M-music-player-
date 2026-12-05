@@ -56,3 +56,13 @@ Sesión: H10.2
   - Prompt del estudiante: "Verificación de arquitectura". 
   - Respuesta de la IA: Se orientó la edición de `docs/arquitectura.md` reflejando la estructura por dominio de negocio y la ejecución exitosa de `npm test`. 
   - Validación: Pruebas unitarias de arquitectura en verde (`3 passed`).
+
+  Sesión: H2.2 y H2.3 
+  - Configuración de DEBUG y Compilación Build (Sprint 2) 
+  - Fecha:5 de diciembre de 2026 
+  - Asistente: Gemini Notebook 
+  - Objetivo: Verificar la compilación de producción en verde (`npm run build`) y la configuración del modo DEBUG. ### Registro de Interacción 
+  - Prompt del estudiante: "Verificación H2.2 y H2.3 build en verde". 
+  - Respuesta de la IA: Se confirmó la correcta ejecución de `npm run build` y la generación de la carpeta `dist/`. 
+  - Validación:Compilación exitosa en verde (`✓ built in 2.69s`).
+  
