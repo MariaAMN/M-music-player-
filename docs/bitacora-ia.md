@@ -1,0 +1,14 @@
+Bitácora de Uso de Inteligencia Artificial
+ Sesión: H10.1 
+ - Diseño del Modelo ER (Sprint 2) 
+ - Fecha: 5 de diciembre de 2026 
+ - Asistente:Gemini Notebook (Asesor Virtual) 
+ - Objetivo: Definición de la estructura relacional de la base de datos PostgreSQL para M-Music Player.
+ 
+ Registro de Interacción:
+ - Prompt / Solicitud del estudiante:
+ "Necesito que hagas el rol de asesor para que me ayudes a coregir, evaluar y completar la actividad indicada en una captura, (dicha captura contiene las instrucciones de la actividad del sprint 2),para ir creando la BASE DE DATOS Y API."
+ 
+ - Respuesta / Asesoría de la IA: La IA guio la estructuración del Modelo ER definiendo 5 tablas principales (`users`, `artists`, `albums`, `tracks`, `playlists`) más una tabla intermedia `playlist_tracks` para la relación (N:M), especificando claves primarias, foráneas con borrado en cascada y restricciones `CHECK`. 
+ 
+ - Validación del Estudiante:Se revisó la coherencia del esquema relacional con las pantallas del reproductor M-Music Player y se verificó el cumplimiento de las restricciones antes de su incorporación al `PRD.md`.

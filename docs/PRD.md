@@ -71,28 +71,53 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
+1. `users`  ( Usuarios del sistema)
+-`id`: SERIAL PRIMARY KEY 
+-`username`: VARCHAR(50) UNIQUE NOT NULL 
+-`email`: VARCHAR(255) UNIQUE NOT NULL 
+-`password_hash`: VARCHAR(255) NOT NULL 
+-`created_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
 
-```mermaid erDiagram USUARIO ||--o{ PLAYLIST : crea 
-PLAYLIST ||--|{ PLAYLIST\_TRACK : contiene 
-TRACK ||--o{ PLAYLIST\_TRACK : pertenece\_a USUARIO {
-   int id PK 
-   text nombre
-  text email 
-  } 
-   PLAYLIST {
-  int id PK
-  int usuario\_id FK
-   text titulo 
-   timestamptz creado\_en
-  } 
-  TRACK { 
-  int id PK 
-  text titulo 
-  text artista 
-  text url\_audio 
-  }
+2. `artists` (Artistas / Agrupaciones) 
+-`id`: SERIAL PRIMARY KEY 
+-`name`: VARCHAR(100) NOT NULL 
+-`bio`: TEXT 
+-`image_url`: VARCHAR(500) 
+-`created_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
+
+3. `albums` (Álbumes musicales - Relación 1:N con `artists`) 
+-`id`: SERIAL PRIMARY KEY 
+- `artist_id`: INT NOT NULL REFERENCES artists(id) ON DELETE CASCADE 
+- `title`: VARCHAR(150) NOT NULL 
+-`release\_year\`: INT CHECK (release_year >= 1900) 
+- `cover_url`: VARCHAR(500) 
+- `created_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
+
+4. `tracks\` (Canciones / Pistas - Relación 1:N con `albums`) 
+- `id`: SERIAL PRIMARY KEY 
+- `album_id`: INT NOT NULL REFERENCES albums(id) ON DELETE CASCADE 
+- `title`: VARCHAR(150) NOT NULL 
+- `duration_seconds`: INT CHECK (duration_seconds > 0) 
+- `track_number`: INT CHECK (track_number > 0) 
+- `audio_url`: VARCHAR(500) NOT NULL 
+- `created_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
+
+5. `playlists\` (Listas de reproducción - Relación 1:N con `users`) 
+- `id`: SERIAL PRIMARY KEY 
+- `user_id`: INT NOT NULL REFERENCES users(id) ON DELETE CASCADE 
+- `name`: VARCHAR(100) NOT NULL 
+- `description`: TEXT 
+- `is_public`: BOOLEAN DEFAULT true 
+- `created_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
+
+6. `playlist_tracks` (Tabla intermedia N:M entre `playlists` y `tracks`) 
+- `playlist_id`: INT NOT NULL REFERENCES playlists(id) ON DELETE CASCADE 
+- `track_id`: INT NOT NULL REFERENCES tracks(id) ON DELETE CASCADE 
+- `position`: INT NOT NULL CHECK (position > 0) 
+- `added_at`: TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
+- PRIMARY KEY: (`playlist_id`, `track_id`)
+
+
 
 ## 9. Reto técnico distintivo
 
