@@ -11,21 +11,12 @@ Este proyecto usa **screaming architecture** (arquitectura que grita): al abrir 
 ## Estructura
 
 ```
-src/
-├── tasks/                  ← FUNCIONALIDAD de ejemplo: reemplázala por las tuyas
-│   ├── task.model.ts       tipos + validación Zod (los usan la API y el frontend)
-│   ├── task.repository.ts  SQL escrito a mano y parametrizado
-│   ├── task.routes.ts      endpoints HTTP de la funcionalidad
-│   ├── task.api.ts         llamadas del frontend a esos endpoints
-│   └── task.view.ts        pantalla (DOM)
-├── shared/                 ← lo técnico y reutilizable, sin reglas de ningún negocio
-│   ├── config.ts  db.ts  logger.ts  http-client.ts  operation-log.ts
-│   ├── structures/         tus estructuras de datos (E3): pila, lista, cola, tabla hash
-│   └── algorithms/         tus algoritmos (E4): ordenamiento, búsqueda, benchmark
-└── app/                    ← arranque: conecta las funcionalidades
-    ├── server.ts           arranca la API y maneja las señales (SIGINT, SIGTERM)
-    ├── create-app.ts       monta las rutas de cada funcionalidad
-    └── web/                index.html, main.ts (arranca las pantallas), styles.css
+src/ 
+tracks/             <- FUNCIONALIDAD: Gestión de canciones (Tracks) 
+track.model.ts         tipos + validación Zod (los usan la API y el frontend) 
+track.repository.ts    consultas SQL nativas parametrizadas (pg) 
+track.routes.ts        endpoints HTTP de Express (GET, POST, PUT, DELETE)
+
 ```
 
 ## Cómo se ve en un producto real

@@ -45,3 +45,14 @@ Sesión: H10.2
   -*Prompt / Solicitud del estudiante: "Implementación del Repositorio y Rutas API para la entidad principal." 
   - Respuesta / Asesoría de la IA: La IA estructuró la carpeta `src/tracks/` conteniendo el modelo Zod (`track.model.ts`), el repositorio 
   con consultas SQL nativas (`track.repository.ts\`) y las rutas Express (`track.routes.ts`). -Validación del Estudiante:Se verificó la adhesión a Screaming Architecture y la correcta implementación de los endpoints HTTP (GET, POST, PUT, DELETE).
+
+  Sesión: H2.1 
+  - Documentación y Validación de Screaming Architecture (Sprint 2) 
+  - Fecha:5 de diciembre de 2026 
+  - Asistente: Gemini Notebook 
+  - Objetivo:Actualización de `docs/arquitectura.md` con el módulo `src/tracks/` y comprobación automatizada de arquitectura. 
+  
+  Registro de Interacción 
+  - Prompt del estudiante: "Verificación de arquitectura". 
+  - Respuesta de la IA: Se orientó la edición de `docs/arquitectura.md` reflejando la estructura por dominio de negocio y la ejecución exitosa de `npm test`. 
+  - Validación: Pruebas unitarias de arquitectura en verde (`3 passed`).
