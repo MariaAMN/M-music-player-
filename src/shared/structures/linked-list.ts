@@ -1,28 +1,103 @@
-// Historia H3.1 · Lista doblemente enlazada. Escríbela a mano (sin IA que la genere).
-// Cada nodo conoce a su anterior y a su siguiente. Úsala para el historial o la
-// secuencia de tu producto (ej.: cola de reproducción, historial de un paciente).
-//
-// Pista: guarda referencias a `head` (primero) y `tail` (último) y un contador.
-// Completa los métodos y activa las pruebas en tests/unit/structures.test.ts.
+//Lista doblemente enlazada. 
+class Node<T> {
+  value: T;
+  next: Node<T> | null = null;
+  prev: Node<T> | null = null;
+
+  constructor(value: T) {
+    this.value = value;
+  }
+}
 
 export class DoublyLinkedList<T> {
-  append(_value: T): void {
-    throw new Error('Pendiente: H3.1');
-  }
-
-  prepend(_value: T): void {
-    throw new Error('Pendiente: H3.1');
-  }
-
-  removeAt(_index: number): T | undefined {
-    throw new Error('Pendiente: H3.1');
-  }
+  private head: Node<T> | null = null;
+  private tail: Node<T> | null = null;
+  private _size: number = 0;
 
   get size(): number {
-    throw new Error('Pendiente: H3.1');
+    return this._size;
+  }
+
+
+  append(value: T): void {
+    const newNode = new Node(value);
+
+    if (!this.head || !this.tail) {
+      this.head = newNode;
+      this.tail = newNode;
+    }
+    else {
+      this.tail.next = newNode;
+      newNode.prev = this.tail;
+      this.tail = newNode;
+    }
+
+    this._size++;
+  }
+
+  prepend(value: T): void {
+    const newNode = new Node(value);
+
+    if (!this.head || !this.tail) {
+      this.head = newNode;
+      this.tail = newNode;
+    } else {
+      newNode.next = this.head;
+      this.head.prev = newNode;
+      this.head = newNode;
+    }
+    this._size++;
+  }
+
+  removeAt(index: number): T | undefined {
+    if (index < 0 ||
+      index >= this._size || !this.head || !this.tail) {
+      return undefined;
+    } let removedNode: Node<T>;
+
+    if (index === 0) {
+      removedNode = this.head;
+      this.head = this.head.next;
+
+      if (this.head) {
+        this.head.prev = null;
+      } else {
+        this.tail = null;
+      }
+    } else if (index === this._size - 1) {
+      removedNode = this.tail;
+      this.tail = this.tail.prev;
+
+      if (this.tail) {
+        this.tail.next = null;
+      } else {
+        this.head = null;
+      }
+    } else {
+      let current = this.head;
+      for (let i = 0; i < index; i++) {
+        current = current.next!;
+      }
+      removedNode = current;
+
+      current.prev!.next = current.next;
+      current.next!.prev = current.prev;
+    }
+
+    this._size--;
+    return removedNode.value;
   }
 
   toArray(): T[] {
-    throw new Error('Pendiente: H3.1');
+    const result: T[] = [];
+    let current = this.head;
+
+
+    while (current !== null) {
+      result.push(current.value);
+      current = current.next;
+    }
+
+    return result;
   }
 }

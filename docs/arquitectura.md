@@ -76,3 +76,4 @@ flowchart LR
 ```
 
 Actualiza esta sección con las funcionalidades de tu producto (historia H2.1).
+
